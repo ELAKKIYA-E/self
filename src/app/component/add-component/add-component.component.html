@@ -1,0 +1,80 @@
+<form [formGroup]="formG" (ngSubmit)="addInfo()">
+    <div>
+        <label for="name">Name: </label>
+        <input type="text" formControlName="name" placeholder="enter your name"/>
+        <div *ngIf="formG.get('name')?.['invalid'] &&  formG.get('name')?.['touched'] ">
+            <small *ngIf="formG.get('name')?.errors?.['required']">
+                Username is required.
+            </small>
+            <small *ngIf="formG.get('name')?.errors?.['minlength']">
+                Username atleast have 3 characters.
+            </small>
+            <small *ngIf="formG.get('name')?.errors?.['maxlength']">
+                Username atmost have 100 characters.
+            </small>
+        </div>
+    </div>
+    <div>
+        <label for="dob">DOB: </label>
+        <input type="text" formControlName="dob" placeholder="enter your dob"/>
+        <div *ngIf="formG.get('dob')?.['invalid'] &&  formG.get('dob')?.['touched'] ">
+            <small *ngIf="formG.get('dob')?.errors?.['required']">
+                DOB is required.
+            </small>
+            <small *ngIf="formG.get('dob')?.errors?.['dateValid']">
+               date must be in the correct format.
+            </small>
+        </div>
+    </div>
+    <div>
+        <label for="startDate">startDate: </label>
+        <input type="text" formControlName="startDate" placeholder="enter your startDate"/>
+        <div *ngIf="formG.get('startDate')?.['invalid'] &&  formG.get('startDate')?.['touched']">
+            <small *ngIf="formG.get('startDate')?.errors?.['required']">
+                startDate is required.
+            </small>         
+    </div>
+    </div>
+    <div>
+        <label for="endDate">endDate: </label>
+        <input type="text" formControlName="endDate" placeholder="enter your endDate"/>
+        <div *ngIf="formG.get('endDate')?.['invalid'] &&  formG.get('endDate')?.['touched'] ">
+            <small *ngIf="formG.get('endDate')?.errors?.['required']">
+                endDate is required.
+            </small>         
+        </div>
+    </div>
+    <div *ngIf="formG?.errors?.['invalid']">
+        <small>end date must be after the start date.</small>
+    </div>
+    <div>
+        <label for="email">email: </label>
+        <input type="text" formControlName="email" placeholder="enter your email"/>
+        <div *ngIf="formG.get('email')?.['invalid'] &&  formG.get('email')?.['touched'] ">
+            <small *ngIf="formG.get('email')?.errors?.['required']">
+                email is required.
+            </small>
+            <small *ngIf="formG.get('email')?.errors?.['pattern']">
+                email is invalid.
+            </small>
+            <small *ngIf="formG.get('email')?.errors?.['unique']">
+                email already exists.
+            </small>
+            <!-- <p>{{formG.get('email')?.errors | json }}</p> -->
+    </div>
+    </div>
+    <div>
+        <label for="phoneNumber">phoneNumber: </label>
+        <input type="text" formControlName="phoneNumber" placeholder="enter your phoneNumber"/>
+        <div *ngIf="formG.get('phoneNumber')?.['invalid'] &&  formG.get('phoneNumber')?.['touched'] ">
+            <small *ngIf="formG.get('phoneNumber')?.errors?.['required']">
+                phoneNumber is required.
+            </small>
+            <small *ngIf="formG.get('phoneNumber')?.errors?.['pattern']">
+                mobile numer invalid.
+            </small>
+    </div>
+    </div>
+    <input type="submit" >
+    <!-- <p>{{formG.errors| json}}</p> -->
+</form>
